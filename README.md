@@ -1,8 +1,16 @@
 # Groove
 
-A web player for your own audio files with a bold, colourful design that works on phones, tablets and laptops. It has DJ-style waveforms, key and BPM detection, crossfading and a two-deck Mix screen.
+[Play Groove](https://ayush-groove-player.simonbarwa48.workers.dev/) · [Product design case study](https://simonixfolio.simonbarwa48.workers.dev/groove/)
 
-- **Plays files as they are.** FLAC, ALAC, WAV, AIFF, MP3, AAC and Opus go straight to the browser's audio element. No EQ, no resampling, no "enhancement".
+A music player for your own files. Choose two songs, play the first and cue the second in Mix. Use the waveform and tempo to decide where to blend them. Your audio stays on your device.
+
+![Groove mix interface](https://raw.githubusercontent.com/Ayush-Simon/simonfolio/main/public/desktop/groove-mix.webp)
+
+## Inside the player
+
+[Playback](mobile-app/js/engine.js) and [waveform drawing](mobile-app/js/waveform.js) run separately from the [analysis worker](mobile-app/js/analyzer-worker.js), so the interface can respond while Groove estimates tempo and key.
+
+- **Plays files as they are.** FLAC, ALAC, WAV, AIFF, MP3, AAC and Opus go straight to the browser's audio element. With effects off, no EQ or resampling, no "enhancement".
 - **Honest file info.** Format, sample rate, bit depth and bitrate are read from the file itself. If something isn't in the file, Groove doesn't make it up.
 - **DJ waveform.** A 3-band waveform (blue = bass < 250 Hz, orange = mids, white = highs > 4 kHz) with a beat grid, a scrolling zoomed view and a full-track overview you can click to seek.
 - **Key and BPM.** Detected in a background worker. Keys are shown as names and Camelot codes (e.g. `A minor · 8A`). If a track has no steady beat or no clear key, Groove shows "—" instead of guessing. You can double or halve the BPM from Now Playing.
